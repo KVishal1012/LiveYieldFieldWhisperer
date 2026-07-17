@@ -167,3 +167,32 @@ added:
 - `rasterio`, GeoPandas, Shapely, and H3 geospatial processing
 - Sentinel-2 spectral indices and cloud screening
 - deck.gl-compatible GeoJSON payloads for the dashboard
+
+## Dashboard Prototype
+
+Phase 1 includes a dependency-free browser prototype that demonstrates the
+farmer-facing workflow with deterministic fixture data. It currently supports:
+
+- Natural-language symptom input
+- A visible `GeoGrounding -> Sentinel-2 + Weather/Soil -> Diagnosis` pipeline
+- Cloud-mask retry simulation with a widened date window
+- Interactive H3-style field cells with anomaly confidence
+- Diagnosis evidence and a deck.gl-shaped payload inspector
+
+The fixture in `src/main.js` mirrors the proposed `FieldState` contract so live
+LangGraph, STAC, weather, and soil integrations can replace each stage
+incrementally.
+
+### Run Locally
+
+```bash
+npm run dev
+```
+
+Then open <http://localhost:5173>.
+
+Validate the JavaScript without starting a server:
+
+```bash
+npm run build
+```
