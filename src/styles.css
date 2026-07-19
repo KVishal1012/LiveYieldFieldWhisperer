@@ -53,6 +53,7 @@ button { cursor: pointer; }
 .field-map { width: 100%; height: 100%; object-fit: cover; }
 .hex { fill-opacity: .42; stroke: rgba(255,255,255,.34); stroke-width: 1.4; transition: .18s ease; cursor: pointer; }
 .hex.healthy { fill: #4f9c43; }.hex.watch { fill: #e3b126; }.hex.anomaly { fill: #e14e2b; }
+.hex.outside { fill: #8b967f; fill-opacity: .12; cursor: default; }
 .hex:hover, .hex.selected { fill-opacity: .75; stroke: #fff9d5; stroke-width: 3; }
 .anomaly-outline { fill: none; stroke: #fff6cd; stroke-width: 3; stroke-dasharray: 8 6; }
 .map-controls { position: absolute; top: 22px; left: 18px; display: grid; overflow: hidden; background: #fffef9; border-radius: 7px; box-shadow: 0 5px 16px rgba(0,0,0,.18); }

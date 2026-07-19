@@ -179,9 +179,43 @@ farmer-facing workflow with deterministic fixture data. It currently supports:
 - Interactive H3-style field cells with anomaly confidence
 - Diagnosis evidence and a deck.gl-shaped payload inspector
 
-The fixture in `src/main.js` mirrors the proposed `FieldState` contract so live
-LangGraph, STAC, weather, and soil integrations can replace each stage
-incrementally.
+The initial screen uses a fixture in `src/main.js`. Selecting **Analyze** sends
+the farmer report to the Phase 2 Python graph and renders its returned evidence.
+
+## Phase 2 Agent Graph
+
+Phase 2 adds a dependency-free Python implementation of the analysis contract:
+
+- `liveyield/contracts.py` defines `FieldState` and the public request/response
+  types.
+- `liveyield/nodes.py` implements deterministic grounding, imagery, telemetry,
+  diagnosis, and cartography nodes.
+- `liveyield/graph.py` fans imagery and telemetry out in parallel with
+  `ThreadPoolExecutor`, merges their evidence, and returns a stable response.
+- `liveyield/api.py` serves the dashboard and exposes `POST /api/analyze`.
+
+The current H3-style identifiers, spectral values, cloud observations, weather,
+and soil telemetry are explicitly deterministic fixtures. They are not live
+agronomic evidence. The node boundaries are designed so STAC, real H3 polyfill,
+telemetry providers, and a grounded explanation model can replace fixtures
+without changing the API contract.
+
+### Analyze API
+
+```http
+POST /api/analyze
+Content-Type: application/json
+
+{
+  "raw_input": "My north-east corner looks yellowed after Tuesday's rain.",
+  "field_id": "F-4421",
+  "date_range": ["2026-05-24", "2026-05-31"]
+}
+```
+
+Successful responses use contract version `phase2.fixture.v1` and contain the
+grounded field cells, parallel imagery and telemetry evidence, per-cell anomaly
+confidence, recommendations, execution trace, and deck.gl fixture payload.
 
 ### Run Locally
 
@@ -191,7 +225,13 @@ npm run dev
 
 Then open <http://localhost:5173>.
 
-Validate the JavaScript without starting a server:
+Run all deterministic graph and API contract tests:
+
+```bash
+npm test
+```
+
+Validate the browser JavaScript without starting a server:
 
 ```bash
 npm run build
